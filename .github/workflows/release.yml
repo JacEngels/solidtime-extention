@@ -24,6 +24,8 @@ jobs:
       - run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
       # Builds Chrome and Firefox, plus the sources zip Firefox Add-ons requires
       - run: npm run zip
+        env:
+          STORE_BUILD: '1' # the store assigns the extension ID, see wxt.config.ts
       - run: npm run zip:firefox
       - uses: actions/upload-artifact@v7
         with:

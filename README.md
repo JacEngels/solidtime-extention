@@ -35,6 +35,14 @@ More coming soon!
 
 ### For Self-Hosted Instances
 
+Builds from this fork (`npm run build`, loaded unpacked from `.output/chrome-mv3`) always get the extension ID `hcicladbeofglkapdogcjenfblngbggf`, so one OAuth client works for everyone:
+
+```bash
+php artisan passport:client --public --name="Browser extension" --redirect_uri="https://hcicladbeofglkapdogcjenfblngbggf.chromiumapp.org/"
+```
+
+Enter the server URL and the client ID under *Instance Settings* in the popup, then log in.
+
 If you're using a self-hosted Solidtime instance, see the [Docker setup guide](https://docs.solidtime.io/self-hosting/guides/docker) for instructions on configuring browser extension access.
 
 ## Development
