@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Voorbeeld &#8211; WordPress</title>
+<style>
+/* The parts of wp-includes/css/admin-bar.css the item relies on */
+#wpadminbar { position: fixed; top: 0; left: 0; width: 100%; height: 32px; background: #1d2327; color: #c3c4c7; font: 400 13px/2.46153846 -apple-system, sans-serif; }
+#wpadminbar ul, #wpadminbar li { list-style: none; margin: 0; padding: 0; }
+#wpadminbar .quicklinks > ul > li { float: left; position: relative; }
+#wpadminbar .quicklinks .ab-top-secondary > li { float: right; }
+#wpadminbar .quicklinks a, #wpadminbar .quicklinks .ab-empty-item { height: 32px; display: block; padding: 0 8px; color: #f0f0f1; text-decoration: none; }
+#wpadminbar .menupop .ab-sub-wrapper { display: none; position: absolute; background: #2c3338; min-width: 100%; }
+#wpadminbar .ab-top-secondary .menupop .ab-sub-wrapper { right: 0; left: auto; }
+#wpadminbar li:hover > .ab-sub-wrapper, #wpadminbar li.hover > .ab-sub-wrapper { display: block; }
+#wpadminbar .ab-submenu .ab-item { height: 26px; line-height: 26px; white-space: nowrap; min-width: 140px; padding: 0 10px; }
+</style>
+</head>
+<body class="admin-bar">
+<div id="wpadminbar" class="nojq">
+  <div class="quicklinks" id="wp-toolbar" role="navigation" aria-label="Toolbar">
+    <ul id="wp-admin-bar-root-default" class="ab-top-menu">
+      <li id="wp-admin-bar-site-name" class="menupop"><a class="ab-item" href="/wp-admin/">Voorbeeld</a></li>
+      <li id="wp-admin-bar-new-content" class="menupop"><a class="ab-item" href="/wp-admin/post-new.php">+ Nieuw</a></li>
+    </ul>
+    <ul id="wp-admin-bar-top-secondary" class="ab-top-secondary ab-top-menu">
+      <li id="wp-admin-bar-my-account" class="menupop with-avatar"><a class="ab-item" href="/wp-admin/profile.php">Hallo, dev</a></li>
+    </ul>
+  </div>
+</div>
+<main style="margin-top: 48px">Pagina</main>
+</body>
+</html>
