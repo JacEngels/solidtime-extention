@@ -1,12 +1,44 @@
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useStorage } from "@vueuse/core";
 import type { QueryClient } from "@tanstack/vue-query";
 
 export const defaultEndpoint = "https://app.solidtime.io";
 export const defaultClientId = "019b27e8-a52a-71d8-8d67-071cff97f315";
 
-export const endpoint = useStorage("instance_endpoint", defaultEndpoint);
-export const clientId = useStorage("instance_client_id", defaultClientId);
+// The popup keeps the instance in its localStorage. Content scripts can't read
+// that (their localStorage belongs to the host page), so the popup mirrors it
+// to browser.storage.local and content scripts load it from there.
+export const endpoint = isExtensionPage()
+  ? useStorage("instance_endpoint", defaultEndpoint)
+  : ref(defaultEndpoint);
+export const clientId = isExtensionPage()
+  ? useStorage("instance_client_id", defaultClientId)
+  : ref(defaultClientId);
+
+if (isExtensionPage()) {
+  watch(
+    [endpoint, clientId],
+    ([instanceEndpoint, instanceClientId]) => {
+      browser.storage.local.set({
+        instance_endpoint: instanceEndpoint,
+        instance_client_id: instanceClientId,
+      });
+    },
+    { immediate: true },
+  );
+}
+
+async function loadInstance() {
+  if (isExtensionPage()) {
+    return;
+  }
+  const result = await browser.storage.local.get<{
+    instance_endpoint?: string;
+    instance_client_id?: string;
+  }>(["instance_endpoint", "instance_client_id"]);
+  endpoint.value = result.instance_endpoint || defaultEndpoint;
+  clientId.value = result.instance_client_id || defaultClientId;
+}
 
 // Use chrome.storage for tokens (survives popup closing)
 export const accessToken = ref("");
@@ -36,11 +68,21 @@ browser.storage.onChanged.addListener((changes, area) => {
       refreshToken.value =
         (changes.refresh_token.newValue as string | undefined) ?? "";
     }
+    if (!isExtensionPage() && changes.instance_endpoint) {
+      endpoint.value =
+        (changes.instance_endpoint.newValue as string | undefined) ||
+        defaultEndpoint;
+    }
+    if (!isExtensionPage() && changes.instance_client_id) {
+      clientId.value =
+        (changes.instance_client_id.newValue as string | undefined) ||
+        defaultClientId;
+    }
   }
 });
 
-// Initialize
-loadTokens();
+// Initialize. Resolves once tokens and instance are loaded, for content scripts
+export const ready = Promise.all([loadTokens(), loadInstance()]);
 
 // Use browser.identity.getRedirectURL() which works for both Firefox and Chrome
 export const getRedirectUrl = () => browser.identity.getRedirectURL();
@@ -151,7 +193,10 @@ export async function startOAuthFlow(): Promise<void> {
 // localStorage of a content script belongs to the host page, so only
 // extension pages (the popup) may reset the locally stored session state
 function isExtensionPage() {
-  return location.href.startsWith(browser.runtime.getURL("/"));
+  return (
+    typeof window !== "undefined" &&
+    location.href.startsWith(browser.runtime.getURL("/"))
+  );
 }
 
 /**

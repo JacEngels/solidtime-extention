@@ -27,6 +27,8 @@ Track time directly from your project management tools with seamless integration
 | Plane | <img alt="Screenshot 2025-12-17 at 16 23 54" src="https://github.com/user-attachments/assets/716570b8-7f30-4475-9f42-403ae5894b2e" /> |
 
 
+| WordPress (admin bar) | Shows the running timer; starts a timer on the project `Onderhoud: {domain}` (created when missing). Needs the maintenance timer endpoint of [JacEngels/solidtime](https://github.com/JacEngels/solidtime). |
+
 More coming soon!
 
 ## Setup

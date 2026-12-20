@@ -1,3 +1,5 @@
+import { ready } from "./utils/oauth";
+
 import {
   isLinearIssuePage,
   getLinearIssueInfo,
@@ -40,7 +42,10 @@ export default defineContentScript({
     "*://*.atlassian.net/*",
     "*://app.plane.so/*",
   ],
-  main() {
+  async main() {
+    // The instance and tokens come from browser.storage
+    await ready;
+
     // Determine which platform we're on
     const isLinear = window.location.hostname.includes("linear.app");
     const isJira = window.location.hostname.includes("atlassian.net");
