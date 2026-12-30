@@ -5,7 +5,7 @@
 1. Maak een ontwikkelaarsaccount aan op https://chrome.google.com/webstore/devconsole (eenmalig $5). Gebruik een Google-account dat blijft bestaan na de overstap naar Microsoft 365.
 2. Maak de zip: `STORE_BUILD=1 npm run zip`. Zet eerst een echt versienummer met `npm version 0.1.0 --no-git-tag-version` (commit dat niet).
 3. Upload `.output/*-chrome.zip` als nieuw item, nog zonder te publiceren.
-4. Kopieer onder **Package → View public key** de sleutel en zet die in `chromeKey` in `wxt.config.ts`. Store-versie en lokale builds hebben dan dezelfde ID.
+4. (Gedaan.) Kopieer onder **Package → View public key** de sleutel en zet die in `chromeKey` in `wxt.config.ts`. Store-versie en lokale builds hebben dan dezelfde ID.
 5. Maak in solidtime een OAuth-client met redirect-URL `https://<item-id>.chromiumapp.org/`.
 6. Vul de tabbladen in (zie hieronder), kies bij **Distribution** voor **Unlisted** en dien in.
 
