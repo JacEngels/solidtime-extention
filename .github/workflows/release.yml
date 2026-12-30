@@ -50,20 +50,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24.x'
-      - name: Submit to the Chrome Web Store and Firefox Add-ons
+      # Skipped until the store item exists and CHROME_EXTENSION_ID is set.
+      # The team uses Chromium browsers only, so nothing goes to Firefox Add-ons.
+      - name: Submit to the Chrome Web Store
+        if: vars.CHROME_EXTENSION_ID != ''
         run: |
           npx --yes publish-browser-extension@3 \
-            --chrome-zip .output/*-chrome.zip \
-            --firefox-zip .output/*-firefox.zip \
-            --firefox-sources-zip .output/*-sources.zip
+            --chrome-zip .output/*-chrome.zip
         env:
-          CHROME_EXTENSION_ID: hpanifeankiobmgbemnhjmhpjeebdhdd
+          CHROME_EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
           CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
           CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
           CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
-          FIREFOX_EXTENSION_ID: hello@solidtime.io
-          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
-          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
       - uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true

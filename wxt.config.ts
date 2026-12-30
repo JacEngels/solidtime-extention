@@ -31,9 +31,9 @@ export default defineConfig({
       : {}),
     permissions: ["storage", "identity"],
     host_permissions: ["<all_urls>"],
-    name: "Solidtime",
+    name: "Solidtime (Loeihard)",
     description:
-      "Browser extension for Solidtime - the modern open-source time tracker",
+      "Time tracking with solidtime from Linear, Jira, Plane and the WordPress admin bar",
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'self'",
     },

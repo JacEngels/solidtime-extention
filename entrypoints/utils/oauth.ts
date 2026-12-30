@@ -2,8 +2,8 @@ import { computed, ref, watch } from "vue";
 import { useStorage } from "@vueuse/core";
 import type { QueryClient } from "@tanstack/vue-query";
 
-export const defaultEndpoint = "https://app.solidtime.io";
-export const defaultClientId = "019b27e8-a52a-71d8-8d67-071cff97f315";
+export const defaultEndpoint = "https://solidtime.loeihard.tools";
+export const defaultClientId = "01a2c82a-5f76-7194-8b23-ceaccfad8237";
 
 // The popup keeps the instance in its localStorage. Content scripts can't read
 // that (their localStorage belongs to the host page), so the popup mirrors it
