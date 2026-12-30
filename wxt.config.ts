@@ -14,13 +14,13 @@ const gecko = {
   },
 };
 
-// Public key of the Loeihard build, so every unpacked install gets the same
-// extension ID (hcicladbeofglkapdogcjenfblngbggf) and with it one OAuth
-// redirect URL: https://hcicladbeofglkapdogcjenfblngbggf.chromiumapp.org/
+// Public key of our Chrome Web Store item, so unpacked installs get the same
+// extension ID (kaddanaoemaphbbakjlkdacppmdmghhi) as the store version and with it one
+// OAuth redirect URL: https://kaddanaoemaphbbakjlkdacppmdmghhi.chromiumapp.org/
 // Only the public half: nothing is signed with it. Left out of store builds
 // (STORE_BUILD=1), where the Chrome Web Store assigns the ID.
 const chromeKey =
-  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyWrXMbAnQT0DacxHKiSpy0cavjaSG9Ni/RidXxDFmwnUfwNu1UV9tNFjKWWXwXBv2fGVQrmAObxpcb1renIsYZ/5lS0nX7eXL/TxwFfTFO/RVhyngfOFVNf/Bwwgv/mTl+bp3iyTr0va0NOYAaUDDkoyL2yQ5X4W9gdhV/VZXJk/bpnhRCHF5SfS3aNXXtsEwIpNL0fOSV2KcnwZxG9wXzK0Ert12atyOfkS7eB1nJt5Ub7zMokunoi99TS8Z5R15dxBqcjjo42narTDzIAIK8kz6UmaTJ2q9AkNlq/hHAIteoX8EgiOqBceDWhNiFwGTk9apJm5HtjBZN7gMjnkbwIDAQAB";
+  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAogB9Seez+yB5OigaKPEmQTD09/vLmFMVeb8u8oZd7a4of4hy0MJWKCslpITy01kdrHSS0Fplo43BiiJXdiluZKPbfAuR1iaW+qD4ZDB8HrHOASwM7bCGQcxNtMCcQTUMN6u2hI1H/+/1xvGSyK8Pjk142CsFDNpWHL47JYR9ITE3nVbjb3VzpWSCc/5I2g3KvUiehifIitOIqlEayTxW2ZGGj2+9GNIbwRuUJZww1Remars3emd8KkjS7tQgDFaH5BCZZu5aEAnl6Rpp4JZY2QC7Ig8LqhQeifQ9xn4rmbRC29CjyN2yBP5kf16mkKv97QdAQkm6hr+vm4jQycnKYwIDAQAB";
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
