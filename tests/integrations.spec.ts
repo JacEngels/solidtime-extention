@@ -19,7 +19,7 @@ declare const chrome: {
 
 const ORGANIZATION_ID = "9c4b4b5e-3f2a-4d7e-9a51-1d7c0f3e6a01";
 const MEMBER_ID = "2f6f8a3c-5b1d-4e9a-8c7e-6a4b3d2c1e02";
-const API = "https://app.solidtime.io/api/v1";
+const API = "https://solidtime.loeihard.tools/api/v1";
 const API_LATENCY_MS = 100;
 
 const FIRST = { id: "ENG-123", title: "Fix login redirect loop" };

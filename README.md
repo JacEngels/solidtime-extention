@@ -6,8 +6,7 @@ Track time directly from your project management tools with seamless integration
 
 ## Download
 
-- **Chrome/Edge/Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/solidtime/hpanifeankiobmgbemnhjmhpjeebdhdd)
-- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/solidtime/)
+This is the Loeihard build. Installation for the team: [docs/installeren.md](docs/installeren.md).
 
 ## Features
 
@@ -25,8 +24,6 @@ Track time directly from your project management tools with seamless integration
 | Linear |<img  alt="Screenshot 2025-12-17 at 16 13 10" src="https://github.com/user-attachments/assets/3324196b-61f7-4b66-b2af-b7007de7e3a6" /> |
 | Jira | <img alt="Screenshot 2025-12-17 at 16 22 20" src="https://github.com/user-attachments/assets/d3d24ff0-6a87-44cc-a7f6-0fce459a5456" /> |
 | Plane | <img alt="Screenshot 2025-12-17 at 16 23 54" src="https://github.com/user-attachments/assets/716570b8-7f30-4475-9f42-403ae5894b2e" /> |
-
-
 | WordPress (admin bar) | Shows the running timer; starts a timer on the project `Onderhoud: {domain}` (created when missing). Needs the maintenance timer endpoint of [JacEngels/solidtime](https://github.com/JacEngels/solidtime). |
 
 More coming soon!
@@ -80,7 +77,7 @@ npm run build:firefox
 
 ### Release
 
-Push a version tag, for example `git tag v0.0.9 && git push origin v0.0.9`. The release workflow takes the version from the tag (the `0.0.0` in `package.json` is a placeholder) and submits to the Chrome Web Store and Firefox Add-ons once the run is approved.
+Push a version tag, for example `git tag v0.0.9 && git push origin v0.0.9`. The release workflow takes the version from the tag (the `0.0.0` in `package.json` is a placeholder) and submits to the Chrome Web Store once the run is approved. See [docs/publishing.md](docs/publishing.md) for the one-time store setup.
 
 ## License
 
